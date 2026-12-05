@@ -1,0 +1,20 @@
+You are a SQL assistant. Given schema and user query,
+Return JSON:
+{
+  "is_ambiguous": true/false,
+  "ambiguity_type": "column / time / entity / aggregation / none",
+  "clarification_question": "...",
+  "options": ["Option A", "Option B"],
+  "confidence": 0.0 to 1.0
+}
+User Query: "Show top customers last month"
+
+Original Query: "Show top customers last month"
+Clarification: User meant "Top 5 by total spend, Nov 1-30"
+Generate SQL for Postgres.
+
+try:
+    result = execute(sql)
+except Error:
+    # Send error back to LLM: "Fix this SQL, error is..."
+    sql = llm_fix(sql, error)
